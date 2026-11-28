@@ -82,6 +82,8 @@ npm run lint
 - [vibe coding 对接指南](<docs/03-vibe编码对接指南.md>)
 - [分支流程（develop 集成）](<docs/05-分支流程-develop.md>)
 - [部署与上线](<docs/06-部署与上线.md>)
+- [版本迭代与合并记录](<docs/07-版本迭代与合并记录.md>)
+- [协作日志](<docs/08-协作日志.md>)
 - [开发日志 D0](<docs/devlog/D0.md>)
 
 ## 团队
