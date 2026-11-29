@@ -28,7 +28,7 @@ export function LoginForm({
   if (!configured) {
     return (
       <div className="card p-6">
-        <p className="text-sm font-medium text-slate-700">当前是演示模式</p>
+        <p className="text-sm font-medium text-slate-700">当前为本地演示数据</p>
         <p className="mt-2 text-xs leading-5 text-slate-500">
           还没有配置 Supabase 环境变量，登录功能不可用。页面仍可正常浏览和操作（数据存在内存里，重启会重置）。
         </p>
