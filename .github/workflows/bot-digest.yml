@@ -1,0 +1,42 @@
+name: Lost & Found Daily Digest
+
+on:
+  schedule:
+    # UTC 12:00 = 北京时间 20:00
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Send digest to group
+        env:
+          BOT_WEBHOOK_URL: ${{ secrets.BOT_WEBHOOK_URL }}
+          BOT_PLATFORM: ${{ secrets.BOT_PLATFORM }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$BOT_WEBHOOK_URL" ]; then
+            echo "BOT_WEBHOOK_URL 未配置，先以 dry-run 打印日报"
+            python bot/digest_bot.py --dry-run
+            exit 0
+          fi
+          python bot/digest_bot.py --webhook "$BOT_WEBHOOK_URL" --platform "${BOT_PLATFORM:-wecom}"
+
+      - name: Upload digest log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: digest-log
+          path: bot/digests.jsonl
+          if-no-files-found: ignore

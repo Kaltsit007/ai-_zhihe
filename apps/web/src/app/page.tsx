@@ -61,7 +61,7 @@ export default async function HomePage() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200/70 bg-emerald-50/80 px-3 py-1.5 text-xs font-medium text-emerald-800">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              P0 · 主流程已跑通，准备 D5 联调
+              校园互助 · 实时更新
             </div>
             <h1 className="mt-5 max-w-2xl text-balance text-3xl font-semibold leading-[1.15] tracking-tight text-slate-950 sm:text-5xl">
               把校园里的求助，
@@ -91,16 +91,16 @@ export default async function HomePage() {
 
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400">
               <span className="flex items-center gap-1.5">
-                <Icon name="users" className="h-3.5 w-3.5" />
-                5 人团队
+                <Icon name="pin" className="h-3.5 w-3.5" />
+                真实校区点位
               </span>
               <span className="flex items-center gap-1.5">
-                <Icon name="calendar" className="h-3.5 w-3.5" />
-                6 天冲刺
+                <Icon name="info" className="h-3.5 w-3.5" />
+                310 条校园信息
               </span>
               <span className="flex items-center gap-1.5">
                 <Icon name="shield" className="h-3.5 w-3.5" />
-                P0 已锁定
+                每日汇总到群
               </span>
             </div>
           </div>
@@ -109,40 +109,32 @@ export default async function HomePage() {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200/80">
-                  P0 progress
+                  Live data
                 </p>
-                <p className="mt-1 text-lg font-semibold">先把闭环跑通</p>
+                <p className="mt-1 text-lg font-semibold">今天的互助</p>
               </div>
               <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-emerald-100">
-                4 / 7
+                实时
               </span>
             </div>
 
-            <div className="mt-5 space-y-3">
-              {[
-                { label: "前端骨架", value: 100 },
-                { label: "委托闭环", value: 55 },
-                { label: "答疑和学校信息", value: 30 },
-                { label: "失物招领和机器人", value: 20 },
-              ].map((item) => (
-                <div key={item.label}>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-emerald-50/90">{item.label}</span>
-                    <span className="text-emerald-200/70">{item.value}%</span>
-                  </div>
-                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
-                    <div
-                      className="h-full rounded-full bg-emerald-300"
-                      style={{ width: item.value + "%" }}
-                    />
-                  </div>
-                </div>
-              ))}
+            <div className="mt-6 grid grid-cols-3 gap-3 text-center">
+              <div>
+                <p className="text-2xl font-semibold">{stats.activeTasks}</p>
+                <p className="mt-1 text-xs text-emerald-100/80">进行中</p>
+              </div>
+              <div>
+                <p className="text-2xl font-semibold">{stats.solvedTasks}</p>
+                <p className="mt-1 text-xs text-emerald-100/80">已完成</p>
+              </div>
+              <div>
+                <p className="text-2xl font-semibold">{stats.lostOpen}</p>
+                <p className="mt-1 text-xs text-emerald-100/80">待认领</p>
+              </div>
             </div>
 
-            <div className="mt-5 rounded-2xl bg-white/10 p-3.5 text-xs leading-5 text-emerald-50/90">
-              <span className="font-medium text-white">当前进度：</span>
-              委托、答疑、学校信息、失物招领主流程已跑通；真实爬虫和群机器人按最小实现。
+            <div className="mt-6 rounded-2xl bg-white/10 p-3.5 text-xs leading-5 text-emerald-50/90">
+              发布委托后地图上立刻出现点位；完成或过期自动归档，旧信息不会盖住新信息。
             </div>
           </div>
         </div>
@@ -360,7 +352,7 @@ export default async function HomePage() {
           <div>
             <h2 className="text-sm font-semibold">先跑通一条委托，再谈其他。</h2>
             <p className="mt-1 text-xs leading-5 text-slate-500">
-              发布 → 地图出现 → 接单 → 完成 → 归档。这条闭环跑通，P0 就立住了。
+              发布 → 地图出现 → 接单 → 完成 → 归档。信息始终是新的，不会被旧帖淹没。
             </p>
           </div>
         </div>

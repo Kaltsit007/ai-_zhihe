@@ -41,7 +41,7 @@ export function AuthStatus() {
   if (!configured) {
     return (
       <div className="mt-4 rounded-2xl bg-slate-50 px-3 py-2 text-xs leading-5 text-slate-400">
-        本地数据 · 未接 Supabase
+        未登录 · 可浏览
       </div>
     );
   }

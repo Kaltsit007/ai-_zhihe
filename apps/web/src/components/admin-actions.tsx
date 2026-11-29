@@ -27,7 +27,7 @@ const actions: Array<{
   {
     key: "crawl",
     title: "学校信息爬虫",
-    description: "抓取 1 个公开数据源（演示实现），按来源去重后写入信息库。",
+    description: "抓取 1 个公开数据源，按来源去重后写入信息库。",
     icon: "bot",
     label: "运行爬虫",
     tone: "bg-sky-50 text-sky-700",

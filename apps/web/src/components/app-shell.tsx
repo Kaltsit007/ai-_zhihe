@@ -111,9 +111,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <div className="px-4">
           <div className="mb-3 flex items-center justify-between px-2 text-xs font-medium uppercase tracking-[0.18em] text-slate-400">
-            <span>工作台</span>
+            <span>校园互助</span>
             <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs tracking-normal text-emerald-700">
-              P0
+              在线
             </span>
           </div>
           <nav className="space-y-1">
@@ -151,15 +151,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
 
         <div className="mt-auto p-4">
-          <div className="rounded-2xl border border-emerald-900/5 bg-gradient-to-br from-emerald-50 to-white p-4">
-            <div className="flex items-center gap-2 text-xs font-medium text-emerald-800">
-              <Icon name="spark" className="h-4 w-4" />
-              P0 目标
-            </div>
-            <p className="mt-2 text-xs leading-5 text-slate-500">
-              先跑通委托闭环，再接答疑、失物招领和机器人。
-            </p>
-          </div>
           <AuthStatus />
         </div>
       </aside>

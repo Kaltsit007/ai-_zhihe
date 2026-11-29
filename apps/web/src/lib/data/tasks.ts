@@ -43,8 +43,25 @@ export interface CreateTaskInput {
 }
 
 function formatDeadline(value: string): string {
+  if (!value) return "长期有效";
+  // 数据库返回的是带时区的 ISO（如 2026-11-30T10:00:00+00:00），要按本地时间显示
+  if (/[zZ]|[+-]\d{2}:\d{2}$/.test(value)) {
+    const parsed = new Date(value);
+    if (!Number.isNaN(parsed.getTime())) {
+      const pad = (n: number) => String(n).padStart(2, "0");
+      return (
+        pad(parsed.getMonth() + 1) +
+        "-" +
+        pad(parsed.getDate()) +
+        " " +
+        pad(parsed.getHours()) +
+        ":" +
+        pad(parsed.getMinutes())
+      );
+    }
+  }
   const match = value.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
-  if (!match) return value || "长期有效";
+  if (!match) return value;
   return match[2] + "-" + match[3] + " " + match[4] + ":" + match[5];
 }
 
@@ -238,9 +255,18 @@ export async function updateTaskStatus(
     if (task) task.status = status;
     return task;
   }
+  // 接单时把自己设为 assignee，RLS 的 claim 策略依赖这个字段
+  const patch: Record<string, unknown> = { status };
+  if (status === "in_progress") {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (user) patch.assignee_id = user.id;
+  }
+
   const { data } = await supabase
     .from("tasks")
-    .update({ status })
+    .update(patch)
     .eq("id", id)
     .select(TASK_SELECT)
     .maybeSingle();

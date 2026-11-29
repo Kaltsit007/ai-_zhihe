@@ -15,7 +15,7 @@ export default function AdminPage() {
       <PageHeader
         eyebrow="Admin"
         title="管理"
-        description="比赛演示用的内部入口：手动归档、跑爬虫、发失物汇总。所有操作都要能在演示时一键触发。"
+        description="站点维护入口：手动归档、触发信息抓取、生成失物汇总。需要登录后使用。"
       />
 
       <AdminActions />
